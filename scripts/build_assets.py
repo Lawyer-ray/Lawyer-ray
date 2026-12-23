@@ -185,80 +185,69 @@ MOTION_CSS = """
 # banner
 # --------------------------------------------------------------------------- #
 def banner(p: dict) -> str:
-    h = 380
+    """Slim hero: squirrel on the left, one wordmark + handle on the right."""
+    h = 340
     defs = (
         f'<linearGradient id="bn-sky" x1="0" y1="0" x2="1" y2="1">'
         f'<stop stop-color="{p["sky_top"]}"/><stop offset=".55" stop-color="{p["sky_mid"]}"/>'
         f'<stop offset="1" stop-color="{p["sky_bottom"]}"/></linearGradient>'
-        f'<radialGradient id="bn-sun" cx="860" cy="262" r="250" gradientUnits="userSpaceOnUse">'
-        f'<stop stop-color="{p["sun_core"]}"/><stop offset=".28" stop-color="{p["sun_mid"]}" stop-opacity=".75"/>'
-        f'<stop offset=".6" stop-color="{p["sun_edge"]}" stop-opacity=".28"/>'
+        f'<radialGradient id="bn-sun" cx="892" cy="240" r="236" gradientUnits="userSpaceOnUse">'
+        f'<stop stop-color="{p["sun_core"]}"/><stop offset=".24" stop-color="{p["sun_mid"]}" stop-opacity=".72"/>'
+        f'<stop offset=".58" stop-color="{p["sun_edge"]}" stop-opacity=".24"/>'
         f'<stop offset="1" stop-color="{p["sun_edge"]}" stop-opacity="0"/></radialGradient>'
-        f'<radialGradient id="bn-glow" cx="204" cy="204" r="200" gradientUnits="userSpaceOnUse">'
-        f'<stop stop-color="{p["sun_mid"]}" stop-opacity=".26"/><stop offset="1" stop-color="{p["sun_mid"]}" stop-opacity="0"/></radialGradient>'
         f'<linearGradient id="bn-gold" x1="0" y1="0" x2="0" y2="1">'
         f'<stop stop-color="{p["gold"][0]}"/><stop offset=".5" stop-color="{p["gold"][1]}"/>'
         f'<stop offset="1" stop-color="{p["gold"][2]}"/></linearGradient>'
         f'<linearGradient id="bn-lake" x1="0" y1="0" x2="0" y2="1">'
         f'<stop stop-color="{p["lake_top"]}"/><stop offset="1" stop-color="{p["lake_bottom"]}"/></linearGradient>'
-        f'<radialGradient id="bn-mirror" cx="862" cy="312" r="150" gradientUnits="userSpaceOnUse">'
-        f'<stop stop-color="{p["sun_mid"]}" stop-opacity=".72"/><stop offset=".5" stop-color="{p["sun_mid"]}" stop-opacity=".28"/>'
+        f'<radialGradient id="bn-mirror" cx="892" cy="282" r="140" gradientUnits="userSpaceOnUse">'
+        f'<stop stop-color="{p["sun_mid"]}" stop-opacity=".66"/><stop offset=".5" stop-color="{p["sun_mid"]}" stop-opacity=".24"/>'
         f'<stop offset="1" stop-color="{p["sun_edge"]}" stop-opacity="0"/></radialGradient>'
         f'<radialGradient id="bn-mark-glow" cx="0.5" cy="0.5" r="0.5">'
-        f'<stop stop-color="{p["sun_mid"]}" stop-opacity=".30"/><stop offset="1" stop-color="{p["sun_mid"]}" stop-opacity="0"/></radialGradient>'
+        f'<stop stop-color="{p["sun_mid"]}" stop-opacity=".22"/><stop offset="1" stop-color="{p["sun_mid"]}" stop-opacity="0"/></radialGradient>'
         + star_defs(p)
         + squirrel_parts()[0]
     )
-    # horizon and silhouettes
-    ridge_far = smooth_ridge(W, 284, 2.2, [(140, 44, 120), (420, 28, 90), (1080, 40, 130), (700, 14, 60)], seed=3)
-    ridge_mid = smooth_ridge(W, 302, 2.0, [(60, 26, 100), (300, 22, 80), (1000, 34, 120), (640, 10, 80)], seed=11)
-    # foreground banks on both corners frame the lake
-    bank_left = "M0 318 Q150 324 300 344 Q392 356 452 380 L0 380Z"
-    bank_right = "M1200 318 Q1060 326 920 348 Q836 360 782 380 L1200 380Z"
 
-    # lake reflection shimmer lines
+    ridge_far = smooth_ridge(W, 256, 2.2, [(120, 40, 110), (430, 26, 90), (1090, 38, 130), (700, 12, 60)], seed=3)
+    ridge_mid = smooth_ridge(W, 272, 2.0, [(60, 24, 100), (300, 20, 80), (1010, 30, 120), (640, 10, 80)], seed=11)
+    bank_left = "M0 288 Q150 294 300 312 Q392 324 452 340 L0 340Z"
+    bank_right = "M1200 288 Q1060 294 920 314 Q836 326 782 340 L1200 340Z"
+
     rnd = random.Random(31)
     shim: list[str] = []
-    for i in range(14):
-        y = 322 + i * 4.0
-        half = max(8, 64 - i * 3.4)
+    for i in range(11):
+        y = 292 + i * 4.0
+        half = max(8, 60 - i * 4.2)
         w = half * rnd.uniform(0.55, 1.35)
-        x = 860 - w / 2 + rnd.uniform(-10, 10)
-        op = 0.6 - i * 0.036
+        x = 892 - w / 2 + rnd.uniform(-10, 10)
+        op = 0.58 - i * 0.045
         shim.append(
-            f'<rect class="sh" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="1.8" rx="0.9" '
-            f'fill="{p["sun_mid"]}" opacity="{op:.2f}" style="animation-delay:{i * 0.22:.2f}s"/>'
+            f'<rect class="sh" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="1.7" rx="0.85" '
+            f'fill="{p["sun_mid"]}" opacity="{op:.2f}" style="animation-delay:{i * 0.24:.2f}s"/>'
         )
 
     body = [
         f'<rect width="{W}" height="{h}" rx="26" fill="url(#bn-sky)"/>',
-        stars(h=h),
+        stars(seed=17, count=170, h=h),
         f'<rect width="{W}" height="{h}" rx="26" fill="url(#bn-sun)"/>',
-        f'<rect width="{W}" height="{h}" rx="26" fill="url(#bn-glow)"/>',
-        # distant glow disc behind the mountains
-        f'<circle cx="862" cy="272" r="46" fill="{p["sun_disc"]}" opacity=".96"/>',
-        f'<path d="{ridge_far}" fill="{p["ridge_far"]}" opacity=".8"/>',
+        f'<circle cx="892" cy="238" r="40" fill="{p["sun_disc"]}" opacity=".96"/>',
+        f'<path d="{ridge_far}" fill="{p["ridge_far"]}" opacity=".82"/>',
         f'<path d="{ridge_mid}" fill="{p["ridge_mid"]}"/>',
-        # lake in front of the mid ridge, with the sun's reflection
-        f'<rect x="0" y="308" width="{W}" height="72" fill="url(#bn-lake)"/>',
-        f'<rect x="700" y="308" width="324" height="72" fill="url(#bn-mirror)"/>',
+        f'<rect x="0" y="282" width="{W}" height="58" fill="url(#bn-lake)"/>',
+        f'<rect x="752" y="282" width="280" height="58" fill="url(#bn-mirror)"/>',
         "".join(shim),
         f'<path d="{bank_left}" fill="{p["ridge_near"]}"/>',
         f'<path d="{bank_right}" fill="{p["ridge_near"]}"/>',
-        # dark bottom strip anchors the frame
-        f'<path d="M0 372 Q300 364 600 374 T1200 368 L1200 380 L0 380Z" fill="{p["ridge_fore"]}"/>',
-        # squirrel sits on a soft halo, lifted slightly
-        f'<circle cx="206" cy="212" r="168" fill="url(#bn-mark-glow)"/>',
-        f'<g class="float" transform="translate(62 52) scale(1.02)">{squirrel_mark()}</g>',
-        # typography
-        f'<circle cx="386" cy="88" r="4" fill="{p["sun_mid"]}"/>',
-        JB.text("LAWYER-RAY / FACHUAN", 404, 95, 18, p["mono"], tracking=4.2),
-        SM.text("法穿", 376, 232, 156, "url(#bn-gold)", tracking=4),
-        SM.text("推动法律科技行业进步", 382, 292, 38, p["tagline"], tracking=1.5),
-        SM.text("以律师身份写代码，把实务里的确定性写进软件。", 384, 334, 21, p["sub"], tracking=0.6),
-        JB.text("github.com/Lawyer-ray", W - 44, 358, 13, p["muted"], anchor="end", tracking=1.2),
+        f'<path d="M0 334 Q300 328 600 336 T1200 332 L1200 340 L0 340Z" fill="{p["ridge_fore"]}"/>',
+        # squirrel, lifted slightly off the water
+        f'<circle cx="212" cy="188" r="160" fill="url(#bn-mark-glow)"/>',
+        f'<g class="float" transform="translate(84 60) scale(1.0)">{squirrel_mark()}</g>',
+        # a single wordmark + handle — nothing else
+        SM.text("法穿", 398, 214, 158, "url(#bn-gold)", tracking=6),
+        JB.text("LAWYER-RAY", 404, 262, 19, p["mono"], tracking=6.4),
     ]
-    return doc(W, h, "".join(body), defs=defs, style=MOTION_CSS, title="法穿 · 推动法律科技行业进步")
+    return doc(W, h, "".join(body), defs=defs, style=MOTION_CSS, title="法穿 · Lawyer-ray")
 
 
 def squirrel_mark() -> str:
@@ -426,8 +415,8 @@ def update_readme(profile: dict) -> None:
     text = README.read_text(encoding="utf-8")
     text = replace_block(text, "<!-- PROJECTS:START -->", "<!-- PROJECTS:END -->", projects_table(profile))
     line = (
-        f"`{fmt(profile['contributions'])}` 年度贡献 · `{fmt(profile['commits'])}` 次提交 · "
-        f"`{fmt(profile['pull_requests'])}` 次合并 PR · 全站开源项目 `{fmt(profile['stars'])}` ★"
+        f"{fmt(profile['contributions'])} 年度贡献 · {fmt(profile['commits'])} 次提交 · "
+        f"{fmt(profile['pull_requests'])} 次合并 PR · 开源项目 {fmt(profile['stars'])} ★"
     )
     text = replace_block(text, "<!-- STATS:START -->", "<!-- STATS:END -->", line)
     text = replace_block(
