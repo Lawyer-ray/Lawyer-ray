@@ -12,7 +12,7 @@
 
 <p align="center">
 <!-- STATS:START -->
-8,346 年度贡献 · 6,925 次提交 · 658 次合并 PR · 开源项目 376 ★
+8,411 年度贡献 · 6,986 次提交 · 659 次合并 PR · 开源项目 377 ★
 <!-- STATS:END -->
 </p>
 
@@ -21,7 +21,7 @@
 <!-- PROJECTS:START -->
 | 项目 | 是什么 | 语言 | 社区 |
 | :--- | :--- | :--- | ---: |
-| **[FachuanHybridSystem](https://github.com/Lawyer-ray/FachuanHybridSystem)** | 法穿SI Copilot —— 一线执业律师主导研发的办案系统。收材料 → 办案件 → 归档，按诉讼 / 非诉两条主线组织，AI 能操作整个系统而不只是聊天。 | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | ★ 374 |
+| **[FachuanHybridSystem](https://github.com/Lawyer-ray/FachuanHybridSystem)** | 法穿SI Copilot —— 一线执业律师主导研发的办案系统。收材料 → 办案件 → 归档，按诉讼 / 非诉两条主线组织，AI 能操作整个系统而不只是聊天。 | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | ★ 375 |
 | **[OneClickNamer](https://github.com/Lawyer-ray/OneClickNamer)** | 一键正名 —— 从法律文书内容提取核心类型与当事人，生成规范化文件名，批量重命名。 | ![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white) | ★ 2 |
 | **[godjango](https://github.com/Lawyer-ray/godjango)** | 用 Go 重写 Django 内核：ORM · 迁移 · Admin · Auth · Signals · 任务队列 · SSE，只依赖 pgx 与 x/crypto。 | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) | — |
 | **[vibe-coding-scaffold](https://github.com/Lawyer-ray/vibe-coding-scaffold)** | 面向 Vibe Coding 竞赛的全栈脚手架，复制即用，专注业务。 | ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) | — |
@@ -60,6 +60,6 @@
 ---
 
 <p align="center">
-  <sub><!-- UPDATED:START -->更新于 2026-12-25<!-- UPDATED:END --> · GitHub Actions 每日自动生成</sub><br>
+  <sub><!-- UPDATED:START -->更新于 2026-12-26<!-- UPDATED:END --> · GitHub Actions 每日自动生成</sub><br>
   <sub>合作 · 定制部署 · 技术交流：微信公众号「<b>法穿</b>」</sub>
 </p>
