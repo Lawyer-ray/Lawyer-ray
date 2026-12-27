@@ -3,48 +3,20 @@
   "name": "法穿",
   "bio": "推动法律科技行业进步",
   "created_at": "2017-06-11T00:47:19Z",
-  "followers": 44,
+  "followers": 45,
   "following": 4,
-  "contributions": 8411,
-  "commits": 6986,
-  "pull_requests": 659,
-  "stars": 377,
-  "forks": 79,
+  "contributions": 8805,
+  "commits": 7201,
+  "pull_requests": 763,
+  "stars": 378,
+  "forks": 78,
   "longest_streak": 99,
-  "active_days": 277,
+  "active_days": 278,
   "best_day": {
     "date": "2026-02-22",
     "count": 931
   },
   "days": [
-    {
-      "date": "2025-12-21",
-      "count": 0
-    },
-    {
-      "date": "2025-12-22",
-      "count": 0
-    },
-    {
-      "date": "2025-12-23",
-      "count": 0
-    },
-    {
-      "date": "2025-12-24",
-      "count": 11
-    },
-    {
-      "date": "2025-12-25",
-      "count": 0
-    },
-    {
-      "date": "2025-12-26",
-      "count": 0
-    },
-    {
-      "date": "2025-12-27",
-      "count": 0
-    },
     {
       "date": "2025-12-28",
       "count": 0
@@ -1443,11 +1415,11 @@
     },
     {
       "date": "2026-12-12",
-      "count": 5
+      "count": 10
     },
     {
       "date": "2026-12-13",
-      "count": 21
+      "count": 23
     },
     {
       "date": "2026-12-14",
@@ -1471,7 +1443,7 @@
     },
     {
       "date": "2026-12-19",
-      "count": 170
+      "count": 173
     },
     {
       "date": "2026-12-20",
@@ -1495,23 +1467,27 @@
     },
     {
       "date": "2026-12-25",
-      "count": 35
+      "count": 36
     },
     {
       "date": "2026-12-26",
-      "count": 0
+      "count": 58
+    },
+    {
+      "date": "2026-12-27",
+      "count": 325
     }
   ],
   "repositories": [
     {
       "name": "FachuanHybridSystem",
       "description": "法穿SI Copilot",
-      "stars": 375,
-      "forks": 78,
+      "stars": 376,
+      "forks": 77,
       "language": "Python",
       "language_color": "#3572A5",
       "url": "https://github.com/Lawyer-ray/FachuanHybridSystem",
-      "pushed_at": "2026-12-25T11:47:00Z"
+      "pushed_at": "2026-12-27T07:14:59Z"
     },
     {
       "name": "OneClickNamer",
@@ -1544,5 +1520,5 @@
       "pushed_at": "2026-04-28T08:11:48Z"
     }
   ],
-  "generated_at": "2026-12-26"
+  "generated_at": "2026-12-27"
 }
