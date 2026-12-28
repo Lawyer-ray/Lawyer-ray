@@ -12,7 +12,7 @@
 
 <p align="center">
 <!-- STATS:START -->
-8,805 年度贡献 · 7,201 次提交 · 763 次合并 PR · 开源项目 378 ★
+9,117 年度贡献 · 7,402 次提交 · 875 次合并 PR · 开源项目 378 ★
 <!-- STATS:END -->
 </p>
 
@@ -60,6 +60,6 @@
 ---
 
 <p align="center">
-  <sub><!-- UPDATED:START -->更新于 2026-12-27<!-- UPDATED:END --> · GitHub Actions 每日自动生成</sub><br>
+  <sub><!-- UPDATED:START -->更新于 2026-12-28<!-- UPDATED:END --> · GitHub Actions 每日自动生成</sub><br>
   <sub>合作 · 定制部署 · 技术交流：微信公众号「<b>法穿</b>」</sub>
 </p>
